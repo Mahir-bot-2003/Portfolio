@@ -143,15 +143,6 @@ a {
   border-color: var(--text-primary);
 }
 
-.site-nav a.active::after {
-  content: '';
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
 .header-controls {
   display: flex;
   align-items: center;
@@ -915,6 +906,12 @@ a {
   color: var(--text-muted);
 }
 
+.visit-count {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
 .footer-brand {
   font-family: var(--font-sans);
   font-style: normal;
@@ -1122,6 +1119,27 @@ a {
 
 .cert-close:hover {
   color: var(--text-primary);
+}
+
+/* ─── SMOOTH REVEAL ANIMATIONS ─────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ─── RESPONSIVE ───────────────────────────────────────────── */

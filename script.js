@@ -312,4 +312,46 @@
       }
     });
   }
+  // ─── 7. SMOOTH SCROLL REVEALS ─────────────────────────────
+  const revealTargets = document.querySelectorAll(
+    '.hero, .editorial-split, .ed-section, .archive-intro, .archive-row'
+  );
+  if (revealTargets.length > 0 && 'IntersectionObserver' in window) {
+    revealTargets.forEach((el) => el.classList.add('reveal'));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+    );
+    revealTargets.forEach((el) => observer.observe(el));
+  }
+
+  // ─── 8. VISITOR COUNTER ─────────────────────────────────────
+  const visitEl = document.getElementById('visitCount');
+  if (visitEl) {
+    const formatVisits = (n) => `${Number(n).toLocaleString()} ${Number(n) === 1 ? 'visit' : 'visits'}`;
+    fetch('https://api.counterapi.dev/v1/mahirmakar-portfolio/visits/up')
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data) => {
+        if (data && typeof data.count === 'number') {
+          visitEl.textContent = formatVisits(data.count);
+        }
+      })
+      .catch(() => {
+        try {
+          const key = 'mm-local-visits';
+          const count = (parseInt(localStorage.getItem(key) || '0', 10) || 0) + 1;
+          localStorage.setItem(key, String(count));
+          visitEl.textContent = formatVisits(count);
+        } catch (e) {
+          visitEl.textContent = '1 visit';
+        }
+      });
+  }
 })();
