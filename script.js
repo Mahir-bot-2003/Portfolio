@@ -19,21 +19,17 @@
   }
 
   // ─── 2. QUICK SEARCH / COMMAND PALETTE (/ or Cmd+K) ─────────
+  const ROOT_PREFIX = window.location.pathname.includes('/projects/') ? '../' : '';
   const SEARCH_INDEX = [
-    { title: 'Afterglow — Cinematic Dual-Display Music Stage', sub: 'Project · TypeScript, Electron, React', url: 'https://afterglow-lake-five.vercel.app', ext: true, keywords: 'spotify lyrics kinetic music desktop vercel' },
-    { title: 'EdgeSafety-AI — Real-Time 30+ FPS PPE Vision', sub: 'Project · YOLOv8, PyTorch, FastAPI', url: 'index.html#proj-edgesafety', keywords: 'helmet glove computer vision cuda opencv' },
-    { title: 'AML Mule Account Detection (400M+ Txns)', sub: 'Project · LightGBM, XGBoost, Parquet', url: 'index.html#proj-mule', keywords: 'fraud banking nfpc 0.983 auc' },
-    { title: 'Medicqo — Clinic CRM & Digital Prescriptions', sub: 'Project · FastAPI, CustomTkinter, Twilio', url: 'index.html#proj-medicqo', keywords: 'healthcare whatsapp telegram pdf reportlab' },
-    { title: 'Small GPT (NanoGPT on TinyStories)', sub: 'Project · PyTorch, Tiktoken, Transformers', url: 'https://github.com/Mahir-bot-2003/SMALL_GPT', ext: true, keywords: 'llm gpt2 bpe deep learning' },
-    { title: 'PPO Lunar Lander — Reinforcement Learning', sub: 'Project · Gymnasium, Stable-Baselines3', url: 'https://github.com/Mahir-bot-2003/Lunar_lander', ext: true, keywords: 'rl rocket reward shaping hacking box2d' },
-    { title: 'Samwaad AI — Meeting Intelligence Platform', sub: 'Project · Gemini AI, Google STT, FastAPI', url: 'index.html#proj-samwaad', keywords: 'nlp transcription calendar sendgrid' },
-    { title: 'Cat Gesture Tracker', sub: 'Archive · MediaPipe Hands & Face Mesh, OpenCV', url: 'https://github.com/Mahir-bot-2003/Cat_gesture_meme', ext: true, keywords: 'computer vision customtkinter desktop' },
-    { title: 'LapPilot — LangGraph Multi-Agent Router', sub: 'Archive · LangChain, LangGraph, ChromaDB', url: 'https://github.com/Mahir-bot-2003/LapPilot', ext: true, keywords: 'rag azure openai agents' },
-    { title: 'n8n AI Agents & MCP Workflows', sub: 'Archive · n8n, MCP, OpenAI, Slack', url: 'https://github.com/Mahir-bot-2003/N8N_Automations', ext: true, keywords: 'automation google sheets' },
-    { title: 'Sara AI — Multilingual Voice Concierge', sub: 'Archive · LiveKit, Gemini 2.5, Twilio', url: 'https://github.com/Mahir-bot-2003/KRITI-AI', ext: true, keywords: 'voice agent hospitality' },
-    { title: 'Technical Skills & Stack', sub: 'Section · ML, CV, Backend, Apps', url: 'index.html#skills', keywords: 'python pytorch typescript flutter dart c++ docker redis postgres' },
-    { title: 'Work Experience (SSAIL, CEG, MNIT Jaipur)', sub: 'Section · Internships & Education', url: 'index.html#experience', keywords: 'intern gec jaipur cgpa 8.90' },
-    { title: 'Full Project Archive (20+ Repositories)', sub: 'Page · archive.html', url: 'archive.html', keywords: 'all repos github' },
+    { title: 'Afterglow — Case Study', sub: 'Case Study · TypeScript, Electron, React', url: 'projects/afterglow.html', keywords: 'spotify lyrics kinetic music desktop vercel' },
+    { title: 'EdgeSafety-AI — Case Study', sub: 'Case Study · YOLOv8, PyTorch, FastAPI', url: 'projects/edgesafety-ai.html', keywords: 'helmet glove computer vision cuda opencv' },
+    { title: 'AML Mule Detection — Case Study', sub: 'Case Study · LightGBM, XGBoost, Parquet', url: 'projects/aml-mule-detection.html', keywords: 'fraud banking nfpc 0.983 auc' },
+    { title: 'Small GPT & PPO Lunar Lander — Case Study', sub: 'Case Study · PyTorch, Gymnasium, SB3', url: 'projects/small-gpt-ppo.html', keywords: 'llm gpt2 bpe rl rocket reward' },
+    { title: 'Projects Overview', sub: 'Page · Selected Engineering & Research', url: 'projects.html', keywords: 'medicqo samwaad' },
+    { title: 'Technical Skills & Stack', sub: 'Page · ML, CV, Backend, Apps', url: 'skills.html', keywords: 'python pytorch typescript flutter dart c++ docker redis postgres' },
+    { title: 'Experience & Education', sub: 'Page · SSAIL, CEG, MNIT Jaipur, GEC', url: 'experience.html', keywords: 'intern gec jaipur cgpa 8.90' },
+    { title: 'About, Honors & Certifications', sub: 'Page · Bio, Awards, Contact', url: 'about.html', keywords: 'stanford nvidia google anthropic' },
+    { title: 'Full Project Archive', sub: 'Page · 15+ Repositories', url: 'archive.html', keywords: 'all repos github' },
     { title: 'Resume (PDF)', sub: 'Document · Mahir Makar', url: 'Certificates/Mahir_Makar_Resume.pdf', ext: true, keywords: 'cv download pdf' },
     { title: 'GitHub — @Mahir-bot-2003', sub: 'Profile · External', url: 'https://github.com/Mahir-bot-2003', ext: true, keywords: 'code repositories' },
     { title: 'LinkedIn — Mahir Makar', sub: 'Profile · External', url: 'https://www.linkedin.com/in/mahir-makar/', ext: true, keywords: 'social connect' }
@@ -64,21 +60,12 @@
   function navigateToItem(item) {
     if (!item) return;
     closeSearch();
+    const targetUrl = item.url.startsWith('http') ? item.url : ROOT_PREFIX + item.url;
     if (item.ext) {
-      window.open(item.url, '_blank', 'noopener');
+      window.open(targetUrl, '_blank', 'noopener');
       return;
     }
-    const isOnIndex = !window.location.pathname.endsWith('archive.html');
-    if (isOnIndex && item.url.startsWith('index.html#')) {
-      const hash = item.url.slice('index.html'.length);
-      const el = document.querySelector(hash);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        history.pushState(null, '', hash);
-        return;
-      }
-    }
-    window.location.href = item.url;
+    window.location.href = targetUrl;
   }
 
   function renderResults(query) {

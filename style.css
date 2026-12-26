@@ -97,10 +97,10 @@ a {
 
 .brand {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-size: 1.55rem;
+  font-weight: 700;
   font-style: normal;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
   white-space: nowrap;
 }
@@ -114,21 +114,21 @@ a {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .site-nav a {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 400;
   color: var(--text-secondary);
-  padding: 5px 12px;
+  padding: 4px 9px;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 6px;
   background: transparent;
   transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .site-nav a:hover {
@@ -152,15 +152,15 @@ a {
 .search-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 6px 12px;
+  border-radius: 6px;
+  padding: 4px 9px;
   color: var(--text-secondary);
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   line-height: 1;
   transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
 }
@@ -181,11 +181,11 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 6px;
   color: var(--text-secondary);
   cursor: pointer;
   transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
@@ -881,11 +881,11 @@ a {
 
 /* ─── CONTENT CARD & FOOTER CARD ─────────────────────────── */
 .card-shell {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 28px 32px;
-  margin-bottom: 36px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 42px;
 }
 
 /* ─── FOOTER ───────────────────────────────────────────────── */
@@ -1121,6 +1121,85 @@ a {
   color: var(--text-primary);
 }
 
+/* ─── CASE STUDY & ARCHITECTURE DIAGRAMS ───────────────────── */
+.breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.metric-box {
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 14px 16px;
+  background: var(--bg-elevated);
+}
+
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.metric-lbl {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.arch-diagram {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 22px 0;
+  background: var(--bg-elevated);
+  overflow-x: auto;
+}
+
+.arch-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.case-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin: 28px 0 10px;
+}
+
+.case-prose p {
+  font-size: 0.99rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.case-prose ul {
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
 /* ─── SMOOTH 120FPS GPU-COMPOSITED REVEALS ─────────────────── */
 .reveal {
   opacity: 0;
@@ -1128,7 +1207,7 @@ a {
   will-change: transform, opacity;
   backface-visibility: hidden;
   transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.visible {
