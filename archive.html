@@ -1,80 +1,342 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archive & Other Projects — Mahir Makar</title>
-  <meta name="description" content="Archive of other projects, repositories, and earlier work by Mahir Makar." />
+  <title>Archive — Mahir Makar</title>
+  <meta name="description"
+    content="Complete project archive, experiments, and open-source repositories by Mahir Makar." />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mm-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <!-- ═══════════════ NAVIGATION ═══════════════ -->
-  <nav id="navbar" class="navbar">
-    <a href="index.html" class="nav-logo">mahir makar</a>
-    <div style="margin-left: auto;">
-      <a href="index.html" class="nav-link" style="color: #fff;">&larr; Back to Portfolio</a>
-    </div>
-  </nav>
 
-  <!-- ═══════════════ ARCHIVE GRID ═══════════════ -->
-  <section class="section" style="padding-top: 150px; min-height: 100vh;">
-    <div class="container">
-      <h1 class="section-title reveal-up" style="font-size: 3rem; margin-bottom: 10px;">Project <span class="accent">Archive</span></h1>
-      <p class="section-subtitle reveal-up" style="margin-bottom: 50px;">More repositories, experiments, and earlier work.</p>
-      
-      <div class="archive-grid">
-        <!-- Project 1 -->
-        <a href="https://github.com/Mahir-bot-2003/simple-shell-python" target="_blank" rel="noopener" class="archive-card reveal-up">
-          <div class="archive-card-top">
-            <h4>Promptshell</h4>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+<body>
+  <div class="page-wrap">
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <header class="site-header">
+      <a href="index.html" class="brand">Mahir Makar</a>
+
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#skills">Skills</a>
+          <a href="index.html#experience">Experience</a>
+          <a href="archive.html" class="active">Archive</a>
+          <a href="index.html#about">About</a>
+        </nav>
+
+        <div class="header-controls">
+          <button type="button" class="search-btn" id="searchTrigger" aria-label="Search portfolio (press /)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>/</span>
+          </button>
+
+          <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme"
+            title="Toggle light/dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="archive-intro">
+        <h1 class="archive-title">Project <em>archive</em>.</h1>
+        <p class="archive-sub">
+          A chronological index of repositories, models trained from scratch, agent experiments, and shipped apps from
+          <a href="https://github.com/Mahir-bot-2003" target="_blank" rel="noopener" class="prose-link">GitHub</a>.
+        </p>
+      </section>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+        <button type="button" class="filter-tab active" data-filter="all">All (15)</button>
+        <button type="button" class="filter-tab" data-filter="ml">AI, ML &amp; Agents</button>
+        <button type="button" class="filter-tab" data-filter="cv">Computer Vision</button>
+        <button type="button" class="filter-tab" data-filter="systems">Apps &amp; Systems</button>
+        <button type="button" class="filter-tab" data-filter="web">Web &amp; Hardware</button>
+      </div>
+
+      <section id="archiveList">
+        <!-- Dec 2026: Afterglow -->
+        <article class="archive-row" data-cat="systems web">
+          <div class="archive-year">Dec ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://afterglow-lake-five.vercel.app" target="_blank" rel="noopener">Afterglow</a></h3>
+            <p>Cinematic dual-display music stage for Windows &amp; Web with 60fps kinetic lyrics (13 styles), album-art palette extraction, Spotify PKCE OAuth, and OS media session tracking.</p>
+            <div class="stack-note">TypeScript · Electron · React · Vite · Spotify API · LRCLIB</div>
           </div>
-          <p>A Unix-like command-line interpreter built entirely in Python, replicating core terminal behavior including command parsing, process management, and I/O redirection. Features a hybrid Natural Language Engine that translates plain English queries into shell commands.</p>
-          <div class="archive-tech"><span>Python</span><span>subprocess</span><span>shlex</span><span>Gemini AI</span></div>
+          <div class="archive-actions">
+            <a href="https://afterglow-lake-five.vercel.app" target="_blank" rel="noopener">Live</a>
+            <a href="https://github.com/Mahir-bot-2003/Afterglow" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Dec 2026: SMALL_GPT -->
+        <article class="archive-row" data-cat="ml">
+          <div class="archive-year">Dec ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/SMALL_GPT" target="_blank" rel="noopener">Small GPT (NanoGPT)</a></h3>
+            <p>Minimal GPT-style causal Transformer language model and GPT-2 BPE tokenization pipeline trained from scratch on the TinyStories dataset.</p>
+            <div class="stack-note">Python · PyTorch · Tiktoken · HuggingFace Datasets · NumPy</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/SMALL_GPT" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Dec 2026: Lunar_lander -->
+        <article class="archive-row" data-cat="ml">
+          <div class="archive-year">Dec ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/Lunar_lander" target="_blank" rel="noopener">PPO Lunar Lander</a></h3>
+            <p>Reinforcement learning neural agent trained via Proximal Policy Optimization to land a rocket, with custom Gymnasium reward wrappers and reward-hacking studies.</p>
+            <div class="stack-note">Python · Gymnasium · Stable-Baselines3 · PPO · Box2D</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/Lunar_lander" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Dec 2026: Mule-Detection-model -->
+        <article class="archive-row" data-cat="ml">
+          <div class="archive-year">Dec ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/Mule-Detection-model" target="_blank" rel="noopener">AML Mule Account Detection Model</a></h3>
+            <p>End-to-end fraud pipeline streaming 16.2 GB (400M+ Parquet banking transactions) to engineer 180+ behavioral features for a LightGBM/XGBoost ensemble (0.983 AUC).</p>
+            <div class="stack-note">Python · LightGBM · XGBoost · PyArrow · Scikit-learn</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/Mule-Detection-model" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Sep 2026: Cat Gesture Tracker -->
+        <article class="archive-row" data-cat="cv systems">
+          <div class="archive-year">Sep ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/Cat_gesture_meme" target="_blank" rel="noopener">Cat Gesture Tracker</a></h3>
+            <p>Real-time multi-threaded desktop CV app tracking 21 3D hand landmarks and 468 facial mesh points with temporal debouncing to trigger live animated reactions.</p>
+            <div class="stack-note">Python · Google MediaPipe · OpenCV · CustomTkinter · Pillow</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/Cat_gesture_meme" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Jul 2026: Medicqo -->
+        <article class="archive-row" data-cat="systems">
+          <div class="archive-year">Jul ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/Medicqo" target="_blank" rel="noopener">Medicqo — Clinic CRM &amp; E-Prescriptions</a></h3>
+            <p>Decoupled FastAPI + CustomTkinter hospital CRM that compiles structured PDF prescriptions and sends them directly to patients via WhatsApp and Telegram.</p>
+            <div class="stack-note">Python · FastAPI · SQLAlchemy · CustomTkinter · ReportLab · Twilio · Telegram</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/Medicqo" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Jul 2026: LapPilot -->
+        <article class="archive-row" data-cat="ml">
+          <div class="archive-year">Jul ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/LapPilot" target="_blank" rel="noopener">LapPilot — LangGraph Multi-Agent Router</a></h3>
+            <p>Multi-agent ReAct and router architecture dispatching queries across structured CSV pricing tools, ChromaDB PDF RAG retrieval, and order flows.</p>
+            <div class="stack-note">Python · LangGraph · LangChain · Azure OpenAI · ChromaDB</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/LapPilot" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Jul 2026: N8N Automations -->
+        <article class="archive-row" data-cat="ml">
+          <div class="archive-year">Jul ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/N8N_Automations" target="_blank" rel="noopener">n8n AI Agents &amp; MCP Workflows</a></h3>
+            <p>Agentic workflow automations connecting custom Google Sheets MCP servers, OpenAI tool calling, and Slack notifications.</p>
+            <div class="stack-note">n8n · Model Context Protocol (MCP) · OpenAI · Slack · Google Sheets</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/N8N_Automations" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- 2026: EdgeSafety-AI -->
+        <article class="archive-row" data-cat="cv ml">
+          <div class="archive-year">Jun ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/EdgeHelmet-AI" target="_blank" rel="noopener">EdgeSafety-AI</a></h3>
+            <p>3-model YOLOv8 industrial safety ensemble across 14 PPE classes at 30+ FPS (94.3% mAP@50 helmet) with cross-model NMS and a live MJPEG FastAPI dashboard.</p>
+            <div class="stack-note">Python · YOLOv8 · PyTorch · FastAPI · OpenCV · CUDA</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/EdgeHelmet-AI" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Jun 2026: Arduino & Proteus -->
+        <article class="archive-row" data-cat="web">
+          <div class="archive-year">Jun ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/arduino-proteus-simulations" target="_blank" rel="noopener">Arduino &amp; Proteus Simulations</a></h3>
+            <p>Embedded C++ firmware and hardware circuit simulations built during industrial IoT training at MNIT Jaipur.</p>
+            <div class="stack-note">C++ · Arduino · Proteus · Embedded IoT</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/arduino-proteus-simulations" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Jun 2026: Digital Image Processing -->
+        <article class="archive-row" data-cat="cv">
+          <div class="archive-year">Jun ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/Digital_image_processing" target="_blank" rel="noopener">Digital Image Processing Suite</a></h3>
+            <p>From-scratch Python implementations of gray-level transforms, spatial convolution, mathematical morphology, and texture descriptors (LBP, SILTP).</p>
+            <div class="stack-note">Python · NumPy · OpenCV · Image Descriptors</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/Digital_image_processing" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Jun 2026: Medical Insurance -->
+        <article class="archive-row" data-cat="ml">
+          <div class="archive-year">Jun ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/Medical-insurance" target="_blank" rel="noopener">Medical Insurance Cost Predictor</a></h3>
+            <p>End-to-end regression pipeline predicting annual healthcare charges from demographic and risk attributes, served via FastAPI and Streamlit.</p>
+            <div class="stack-note">Python · Scikit-learn · FastAPI · Streamlit · Joblib</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/Medical-insurance" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- Mar 2026: EDA Mule Detection -->
+        <article class="archive-row" data-cat="ml">
+          <div class="archive-year">Mar ’26</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/EDA-Mule-Detection" target="_blank" rel="noopener">EDA for Mule Account Detection</a></h3>
+            <p>Exploratory financial analysis uncovering dormant-to-active bursts, circular money flows, and counterparty clusters across multi-table banking data.</p>
+            <div class="stack-note">Python · Pandas · Seaborn · Matplotlib · Network Analysis</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/EDA-Mule-Detection" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- 2025: Samwaad AI -->
+        <article class="archive-row" data-cat="ml systems">
+          <div class="archive-year">2025</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/dimension-drifter/samwaadai" target="_blank" rel="noopener">Samwaad AI</a></h3>
+            <p>Meeting intelligence platform combining speaker diarization, Gemini summarization, sentiment extraction, and automated Calendar/SendGrid follow-ups.</p>
+            <div class="stack-note">Python · Gemini AI · Google STT · FastAPI · SendGrid</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/dimension-drifter/samwaadai" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <!-- 2025: Sara AI -->
+        <article class="archive-row" data-cat="ml systems">
+          <div class="archive-year">2025</div>
+          <div class="archive-main">
+            <h3><a href="https://github.com/Mahir-bot-2003/KRITI-AI" target="_blank" rel="noopener">Sara AI — Multilingual Voice Concierge</a></h3>
+            <p>Sub-400ms latency hospitality voice agent handling end-to-end hotel and dining reservations with live pricing and SMS confirmations.</p>
+            <div class="stack-note">LiveKit · Gemini 2.5 · Twilio · Flask</div>
+          </div>
+          <div class="archive-actions">
+            <a href="https://github.com/Mahir-bot-2003/KRITI-AI" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="site-footer">
+      <div class="footer-copy"><span class="footer-brand">Mahir Makar</span> / &copy; 2026 &middot; Research &amp; Systems</div>
+      <div class="footer-icons">
+        <a href="https://www.linkedin.com/in/mahir-makar/" target="_blank" rel="noopener" aria-label="LinkedIn"
+          title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
         </a>
-        
-        <!-- Project 2 -->
-        <a href="https://github.com/Mahir-bot-2003/EDA-Mule-Detection" target="_blank" rel="noopener" class="archive-card reveal-up" style="animation-delay: 0.1s;">
-          <div class="archive-card-top">
-            <h4>EDA for Mule Account Detection</h4>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-          </div>
-          <p>Exploratory Data Analysis pipeline for detecting mule accounts across multi-table financial datasets. Features time-series analysis detecting dormant-to-active transitions and network analysis identifying circular money flows.</p>
-          <div class="archive-tech"><span>Pandas</span><span>Scikit-learn</span><span>Seaborn</span><span>Matplotlib</span></div>
+        <a href="https://github.com/Mahir-bot-2003" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+          </svg>
         </a>
-        
-        <!-- Project 3 -->
-        <a href="https://github.com/Mahir-bot-2003/KRITI-AI" target="_blank" rel="noopener" class="archive-card reveal-up" style="animation-delay: 0.2s;">
-          <div class="archive-card-top">
-            <h4>Kriti AI — Voice Concierge</h4>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-          </div>
-          <p>Enterprise-grade AI voice concierge for hospitality. Handles end-to-end hotel and restaurant reservations through real-time multilingual voice conversations with sub-400ms latency, dynamic pricing negotiation, and automated SMS confirmations.</p>
-          <div class="archive-tech"><span>LiveKit</span><span>Gemini 2.5</span><span>Twilio</span><span>Flask</span></div>
+        <a href="mailto:mahirmakar25@gmail.com" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z" />
+          </svg>
         </a>
-        
-        <!-- Project 4 -->
-        <a href="https://github.com/Mahir-bot-2003/Medical-insurance" target="_blank" rel="noopener" class="archive-card reveal-up" style="animation-delay: 0.3s;">
-          <div class="archive-card-top">
-            <h4>Medical Insurance Predictor</h4>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-          </div>
-          <p>End-to-end ML system that predicts annual medical insurance charges from personal health attributes. Deployed as a production-style application with a REST API backend and an interactive Streamlit frontend with dynamic risk badges.</p>
-          <div class="archive-tech"><span>FastAPI</span><span>Streamlit</span><span>Joblib</span><span>Scikit-learn</span></div>
+        <a href="Certificates/Mahir_Makar_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume PDF"
+          title="Resume PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
         </a>
       </div>
-    </div>
-  </section>
+    </footer>
+  </div>
 
-  <!-- Canvas Particles logic without scroll reveals for this page -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const reveals = document.querySelectorAll(".reveal-up");
-      reveals.forEach(el => el.classList.add("revealed"));
-    });
-  </script>
+  <!-- ═══════════════ QUICK SEARCH / COMMAND PALETTE (/) ═══════════════ -->
+  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+    <div class="cmd-dialog" role="dialog" aria-label="Quick search">
+      <div class="cmd-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" class="cmd-input" id="cmdInput"
+          placeholder="Search projects, skills, experience, archive..." autocomplete="off" />
+        <span class="cmd-esc">ESC</span>
+      </div>
+      <ul class="cmd-results" id="cmdResults"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
+
 </html>

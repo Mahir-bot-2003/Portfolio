@@ -1,27 +1,21 @@
-﻿# Portfolio
+# Mahir Makar — Portfolio
 
-A modern personal portfolio website showcasing my skills, projects, certifications, and journey as an aspiring AI/ML Engineer and Software Developer.
+Minimalist, editorial personal portfolio showcasing my work in **Machine Learning**, **Computer Vision**, **Real-Time Systems**, and **Cross-Platform Applications**.
 
-# 🚀 Live Demo
+## Live Site
+- **Portfolio**: [mahirmakar.vercel.app](https://mahirmakar.vercel.app/)
 
-Website: https://mahirmakar.vercel.app/
+## Highlights
+- **Editorial Typography & Calm Design**: Warm dark charcoal & paper-light themes set in *Newsreader* with zero visual clutter.
+- **Instant Keyboard Search (`/`)**: Press `/` (or `Ctrl/Cmd + K`) from anywhere to jump across 20+ projects, technical skills, internships, and certifications.
+- **Updated Projects & Archive**: Featuring *Afterglow*, *EdgeSafety-AI*, *AML Mule Account Detection (400M+ txns)*, *Medicqo*, *Small GPT*, *PPO Lunar Lander*, *Samwaad AI*, and the full chronological [Project Archive](archive.html).
 
-# 🛠️ Tech Stack
-Frontend
-HTML5
-CSS3
-JavaScript
+## Tech Stack
+- Semantic HTML5
+- Custom Editorial CSS3 (`style.css`) with dark/light theme tokens
+- Zero-dependency Vanilla JavaScript (`script.js`)
 
-📬 Contact
-Connect With Me
-GitHub: https://github.com/mahir-bot-2003
-LinkedIn: https://linkedin.com/in/mahir-makar
-Portfolio: https://mahirmakar.vercel.app
-
-Feel free to reach out for collaboration, internships, or project opportunities.
-
-⭐ Support
-
-If you like this portfolio, consider giving the repository a star and sharing your feedback.
-
-"Building intelligent solutions through code, creativity, and continuous learning."
+## Connect
+- **GitHub**: [github.com/Mahir-bot-2003](https://github.com/Mahir-bot-2003)
+- **LinkedIn**: [linkedin.com/in/mahir-makar](https://www.linkedin.com/in/mahir-makar/)
+- **Email**: [mahirmakar25@gmail.com](mailto:mahirmakar25@gmail.com)
