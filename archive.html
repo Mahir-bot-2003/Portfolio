@@ -41,15 +41,6 @@
         </nav>
 
         <div class="header-controls">
-          <button type="button" class="search-btn" id="searchTrigger" aria-label="Search portfolio (press /)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <span>/</span>
-          </button>
-
           <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme"
             title="Toggle light/dark theme">
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -317,23 +308,6 @@
         </a>
       </div>
     </footer>
-  </div>
-
-  <!-- ═══════════════ QUICK SEARCH / COMMAND PALETTE (/) ═══════════════ -->
-  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
-    <div class="cmd-dialog" role="dialog" aria-label="Quick search">
-      <div class="cmd-input-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="text" class="cmd-input" id="cmdInput"
-          placeholder="Search projects, skills, experience, archive..." autocomplete="off" />
-        <span class="cmd-esc">ESC</span>
-      </div>
-      <ul class="cmd-results" id="cmdResults"></ul>
-    </div>
   </div>
 
   <script src="script.js"></script>
